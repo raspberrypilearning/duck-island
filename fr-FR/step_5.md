@@ -32,7 +32,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 
 > [!TASK]
 >
-> Chaque rocher doit apparaître à un endroit aléatoire. Sélectionne **Créer un bloc** et nomme-le `apparaitre`{:class="block3myblocks"}.
+> Chaque rocher doit apparaitre à un endroit aléatoire. Sélectionne **Créer un bloc** et nomme-le `apparaitre`{:class="block3myblocks"}.
 >
 > ![Création d'un bloc.](images/make-block.png){:width="250"}
 
@@ -76,7 +76,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 
 \*\*Test : clique sur le drapeau vert plusieurs fois. Un rocher apparaît à une taille et à un endroit différents à chaque fois.
 
-Les rochers doivent apparaître lorsque tu appuies sur les touches fléchées. Pour cela, déclenche le clone avec une touche pressée au lieu du drapeau vert.
+Les rochers doivent apparaitre lorsque tu appuies sur les touches fléchées. Pour cela, déclenche le clone avec une touche pressée au lieu du drapeau vert.
 
 > [!TASK]
 >
@@ -104,7 +104,7 @@ Les rochers doivent apparaître lorsque tu appuies sur les touches fléchées. P
 > end
 > ```
 
-**Test :** appuie sur les touches fléchées et regarde plein de rochers apparaître à des endroits et dans des tailles aléatoires.
+**Test :** appuie sur les touches fléchées et regarde plein de rochers apparaitre à des endroits et dans des tailles aléatoires.
 
 Pour limiter le nombre de rochers clonés, ajoute un petit délai à la fin. C'est la fréquence à laquelle les rochers apparaîtront.
 
@@ -123,8 +123,8 @@ Pour limiter le nombre de rochers clonés, ajoute un petit délai à la fin. C'e
 > end
 > ```
 
-**Test :** appuie sur les touches fléchées. Les rochers devraient apparaître à des endroits et de tailles aléatoires, avec un intervalle de 1 à 3 secondes entre chaque apparition.
+**Test :** appuie sur les touches fléchées. Les rochers devraient apparaitre à des endroits et de tailles aléatoires, avec un intervalle de 1 à 3 secondes entre chaque apparition.
 
 > [!TIP]
 >
-> Expérimente avec le temps d'attente pour faire apparaître plus ou moins de rochers.
+> Expérimente avec le temps d'attente pour faire apparaitre plus ou moins de rochers.

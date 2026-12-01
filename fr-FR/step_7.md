@@ -48,7 +48,7 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 > Ajoute un autre `si alors`{:class="block3control"} pour la **flèche bas**, avec un `ajouter () à y`{:class="block3motion"} et `vitesse rocher`{:class="block3variables"}.
 >
 > ```blocks3
-> define move
+> define mouvement
 > if <key (flèche gauche v) pressed?> then
 > change x by (vitesse rocher)
 > end

@@ -115,7 +115,7 @@ Maintenant, ajoute les variables de blocage au rocher, de sorte qu'il cesse de s
 > Place `bloque droite`{:class="block3variables"} à gauche et `non` à droite pour que le rocher ne bouge que lorsque la flèche droite est pressée et que la droite n'est pas bloquée.
 >
 > ```blocks3
-> define move
+> define mouvement
 > if <<key (flèche droite v) pressed?> and <(bloque droite) = [non]>> then
 > change x by ((0) - (vitesse rocher))
 > end
