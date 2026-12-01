@@ -21,14 +21,14 @@ Dans cette étape, tu vas récupérer les canards perdus pour gagner des points.
 > Dans `quand je commence comme un clone`{:class="block3control"}, sous le bloc `disparaitre`{:class="block3myblocks"}, ajoute un `si alors`{:class="block3control"} et fais glisser dans un `touchée ?`{:class="block3sensing"}. Choisis **joueur** dans la liste déroulante.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> +si <touching (player v)?> alors
-> fin
-> fin
+> +if <touching (joueur v)?> then
+> end
+> end
 > ```
 
 > [!TASK]
@@ -43,12 +43,12 @@ Dans cette étape, tu vas récupérer les canards perdus pour gagner des points.
 >
 > ```blocks3
 > when green flag clicked
-> set [rock speed v] to (3)
+> set [vitesse rocher v] to (3)
 > +set [score v] to (0)
 > hide
 > forever
-> if <key (any v) pressed?> then
-> create clone of (myself v)
+> if <key (n'importe laquelle v) pressed?> then
+> create clone of (moi-même v)
 > end
 > wait (pick random (1) to (3)) seconds
 > end
@@ -59,13 +59,13 @@ Dans cette étape, tu vas récupérer les canards perdus pour gagner des points.
 > Ajoute un `ajouter 1 à score`{:class="block3variables"} pour augmenter le score de 1 chaque fois que tu récupères un canard.
 >
 > ```blocks3
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> +ajouter (1) à [score v]
-> fin
-> fin
+> if <touching (joueur v)?> then
+> +change [score v] by (1)
+> end
+> end
 > ```
 
 > [!TASK]
@@ -85,14 +85,14 @@ Dans cette étape, tu vas récupérer les canards perdus pour gagner des points.
 > Retourne dans l’onglet **Code**, ajoute un bloc `jouer le son`{:class="block3sound"} et choisis ton son.
 >
 > ```blocks3
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> ajouter (1) à [score v]
-> +jouer le son (Glug v)
-> fin
-> fin
+> if <touching (joueur v)?> then
+> change [score v] by (1)
+> +start sound (Glug v)
+> end
+> end
 > ```
 
 > [!TASK]
@@ -100,15 +100,15 @@ Dans cette étape, tu vas récupérer les canards perdus pour gagner des points.
 > Enfin, `supprimer ce clone`{:class="block3control"} pour donner l’impression que le canard a été récupéré.
 >
 > ```blocks3
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> ajouter (1) à [score v]
-> jouer le son (Glug v)
-> +supprimer ce clone
-> fin
-> fin
+> if <touching (joueur v)?> then
+> change [score v] by (1)
+> start sound (Glug v)
+> +delete this clone
+> end
+> end
 > ```
 
 **Test :** fais nager ton canard jusqu'à un canard. Ton score devrait monter et le canard devrait disparaître avec un son.

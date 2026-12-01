@@ -30,7 +30,7 @@ Pour donner l'impression que le canard se déplace réellement dans l'eau, tu pe
 >
 > ```blocks3
 > when green flag clicked
-> go to [back v] layer
+> go to [arrière v] layer
 > go to x: (0) y: (-20)
 > ```
 
@@ -42,7 +42,7 @@ Pour donner l'impression que le canard se déplace réellement dans l'eau, tu pe
 >
 > ```blocks3
 > when green flag clicked
-> go to [back v] layer
+> go to [arrière v] layer
 > go to x: (0) y: (-20)
 > forever
 > +if <> then
@@ -77,10 +77,10 @@ Maintenant, crée une version animée pour les moments où le canard bouge.
 >
 > ```blocks3
 > when green flag clicked
-> go to [back v] layer
+> go to [arrière v] layer
 > go to x: (0) y: (-20)
 > forever
-> if <key (any v) pressed?> then
+> if <key (n'importe laquelle v) pressed?> then
 > else
 > change y by (-1)
 > wait (0.3) seconds
@@ -96,10 +96,10 @@ Maintenant, crée une version animée pour les moments où le canard bouge.
 >
 > ```blocks3
 > when green flag clicked
-> go to [back v] layer
+> go to [arrière v] layer
 > go to x: (0) y: (-20)
 > forever
-> if <key (any v) pressed?> then
+> if <key (n'importe laquelle v) pressed?> then
 > +next costume
 > +wait (0.1) seconds
 > else
@@ -117,10 +117,10 @@ Maintenant, crée une version animée pour les moments où le canard bouge.
 >
 > ```blocks3
 > when green flag clicked
-> go to [back v] layer
+> go to [arrière v] layer
 > go to x: (0) y: (-20)
 > forever
-> if <key (any v) pressed?> then
+> if <key (n'importe laquelle v) pressed?> then
 > next costume
 > wait (0.1) seconds
 > else

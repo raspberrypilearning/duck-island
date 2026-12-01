@@ -16,11 +16,11 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 >
 > ```blocks3
 > when green flag clicked
-> +set [rock speed v] to (3)
+> +set [vitesse rocher v] to (3)
 > hide
 > forever
-> if <key (any v) pressed?> then
-> create clone of (myself v)
+> if <key (n'importe laquelle v) pressed?> then
+> create clone of (moi-même v)
 > end
 > wait (pick random (1) to (3)) seconds
 > end
@@ -37,9 +37,9 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 > Sous `définir mouvement`{:class="block3myblocks"}, ajoute un `si alors`{:class="block3control"} pour la **flèche gauche**, et un `ajouter () à x`{:class="block3motion"} avec `vitesse rocher`{:class="block3variables"} dedans.
 >
 > ```blocks3
-> define move
-> if <key (left arrow v) pressed?> then
-> change x by (rock speed)
+> define mouvement
+> if <key (flèche gauche v) pressed?> then
+> change x by (vitesse rocher)
 > end
 > ```
 
@@ -49,11 +49,11 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 >
 > ```blocks3
 > define move
-> if <key (left arrow v) pressed?> then
-> change x by (rock speed)
+> if <key (flèche gauche v) pressed?> then
+> change x by (vitesse rocher)
 > end
-> +if <key (down arrow v) pressed?> then
-> change y by (rock speed)
+> +if <key (flèche bas v) pressed?> then
+> change y by (vitesse rocher)
 > end
 > ```
 
@@ -62,11 +62,11 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 > Ajoute une boucle `répéter indéfiniment`{:class="block3control"} en bas de `quand je commence comme un clone`{:class="block3control"}. Va à nouveau dans le menu `Mes Blocs`{:class="block3myblocks"} et fais glisser ton bloc `mouvement`{:class="block3myblocks"} à l'intérieur.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
-> +répéter indéfiniment
+> +forever
 > mouvement::custom
-> fin
+> end
 > ```
 
 **Test :** maintiens la flèche **gauche** ou **bas**. Les rochers dérivent en ayant l'impression que ton canard nage !
@@ -76,15 +76,15 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 > La **flèche de droite** doit déplacer le rocher dans la direction opposée. Ajoute un `si alors`{:class="block3control"} pour le rocher, et un `ajouter () à x`{:class="block3motion"}. Cette fois, utilise un opérateur `() - ()`{:class="block3operators"} pour soustraire `vitesse rocher`{:class="block3variables"} à `0`.
 >
 > ```blocks3
-> define move
-> if <key (left arrow v) pressed?> then
-> change x by (rock speed)
+> define mouvement
+> if <key (flèche gauche v) pressed?> then
+> change x by (vitesse rocher)
 > end
-> if <key (down arrow v) pressed?> then
-> change y by (rock speed)
+> if <key (flèche bas v) pressed?> then
+> change y by (vitesse rocher)
 > end
-> +if <key (right arrow v) pressed?> then
-> change x by ((0) - (rock speed))
+> +if <key (flèche droite v) pressed?> then
+> change x by ((0) - (vitesse rocher))
 > end
 > ```
 
@@ -93,18 +93,18 @@ Les rochers se déplacent sur la scène, ce qui donne l'impression que ton canar
 > Fais la même chose pour la **flèche haut**: un `ajouter () à y`{:class="block3motion"} qui soustrait `vitesse rocher`{:class="block3variables"} à `0`.
 >
 > ```blocks3
-> define move
-> if <key (left arrow v) pressed?> then
-> change x by (rock speed)
+> define mouvement
+> if <key (flèche gauche v) pressed?> then
+> change x by (vitesse rocher)
 > end
-> if <key (down arrow v) pressed?> then
-> change y by (rock speed)
+> if <key (flèche bas v) pressed?> then
+> change y by (vitesse rocher)
 > end
-> if <key (right arrow v) pressed?> then
-> change x by ((0) - (rock speed))
+> if <key (flèche droite v) pressed?> then
+> change x by ((0) - (vitesse rocher))
 > end
-> +if <key (up arrow v) pressed?> then
-> change y by ((0) - (rock speed))
+> +if <key (flèche haut v) pressed?> then
+> change y by ((0) - (vitesse rocher))
 > end
 > ```
 

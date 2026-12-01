@@ -9,11 +9,11 @@ Dans cette étape, tu feras en sorte que chaque rocher commence au bord vers leq
 > Ajoute un `si alors`{:class="block3control"} avec `touche pressée`{:class="block3sensing"} réglé sur **flèche droite** au bas du bloc `définir apparaitre`{:class="block3myblocks"},
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > set size to (pick random (20) to (100)) %
 > show
-> +if <key (right arrow v) pressed?> then
+> +if <key (flèche droite v) pressed?> then
 > end
 > ```
 
@@ -22,11 +22,11 @@ Dans cette étape, tu feras en sorte que chaque rocher commence au bord vers leq
 > Définis **x** sur `240` pour que le rocher apparaisse au bord droit.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > set size to (pick random (20) to (100)) %
 > show
-> if <key (right arrow v) pressed?> then
+> if <key (flèche droite v) pressed?> then
 > +set x to (240)
 > end
 > ```
@@ -38,20 +38,20 @@ Dans cette étape, tu feras en sorte que chaque rocher commence au bord vers leq
 > Fais la même chose pour les trois autres directions.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > set size to (pick random (20) to (100)) %
 > show
-> if <key (right arrow v) pressed?> then
+> if <key (flèche droite v) pressed?> then
 > set x to (240)
 > end
-> +if <key (left arrow v) pressed?> then
+> +if <key (flèche gauche v) pressed?> then
 > set x to (-240)
 > end
-> +if <key (down arrow v) pressed?> then
+> +if <key (flèche bas v) pressed?> then
 > set y to (-180)
 > end
-> +if <key (up arrow v) pressed?> then
+> +if <key (flèche haut v) pressed?> then
 > set y to (180)
 > end
 > ```

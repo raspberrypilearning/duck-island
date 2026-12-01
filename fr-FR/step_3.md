@@ -26,7 +26,7 @@ Commence par faire monter et descendre le canard quand une touche est pressée.
 > ```blocks3
 > when green flag clicked
 > forever
-> +if <key (any v) pressed?> then
+> +if <key (n'importe laquelle v) pressed?> then
 > else
 > end
 > end
@@ -39,7 +39,7 @@ Commence par faire monter et descendre le canard quand une touche est pressée.
 > ```blocks3
 > when green flag clicked
 > forever
-> if <key (any v) pressed?> then
+> if <key (n'importe laquelle v) pressed?> then
 > +change y by (3)
 > +wait (0.1) seconds
 > +change y by (-3)
@@ -62,7 +62,7 @@ Commence par faire monter et descendre le canard quand une touche est pressée.
 > ```blocks3
 > when green flag clicked
 > forever
-> if <key (any v) pressed?> then
+> if <key (n'importe laquelle v) pressed?> then
 > change y by (3)
 > wait (0.1) seconds
 > change y by (-3)

@@ -32,8 +32,8 @@ Ton canard est déjà sur la scène. Son sprite s'appelle **joueur**. D'autres s
 >
 > ```blocks3
 > when green flag clicked
-> go to [front v] layer
-> switch costume to (down v)
+> go to [avant v] layer
+> switch costume to (bas v)
 > go to x: (0) y: (0)
 > ```
 
@@ -45,11 +45,11 @@ Utilise les touches fléchées pour tourner le canard.
 >
 > ```blocks3
 > when green flag clicked
-> go to [front v] layer
-> switch costume to (down v)
+> go to [avant v] layer
+> switch costume to (bas v)
 > go to x: (0) y: (0)
 > +forever
-> if <key (right arrow v) pressed?> then
+> if <key (flèche droite v) pressed?> then
 > end
 > end
 > ```
@@ -60,8 +60,8 @@ Utilise les touches fléchées pour tourner le canard.
 >
 > ```blocks3
 > forever
-> if <key (right arrow v) pressed?> then
-> +switch costume to (right v)
+> if <key (flèche droite v) pressed?> then
+> +switch costume to (droite v)
 > end
 > end
 > ```
@@ -72,17 +72,17 @@ Utilise les touches fléchées pour tourner le canard.
 >
 > ```blocks3
 > forever
-> if <key (right arrow v) pressed?> then
-> switch costume to (right v)
+> if <key (flèche droite v) pressed?> then
+> switch costume to (droite v)
 > end
-> +if <key (left arrow v) pressed?> then
-> switch costume to (left v)
+> +if <key (flèche gauche v) pressed?> then
+> switch costume to (gauche v)
 > end
-> +if <key (down arrow v) pressed?> then
-> switch costume to (down v)
+> +if <key (flèche bas v) pressed?> then
+> switch costume to (bas v)
 > end
-> +if <key (up arrow v) pressed?> then
-> switch costume to (up v)
+> +if <key (flèche haut v) pressed?> then
+> switch costume to (haut v)
 > end
 > end
 > ```

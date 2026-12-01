@@ -27,7 +27,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > ```blocks3
 > when green flag clicked
 > hide
-> create clone of (myself v)
+> create clone of (moi-même v)
 > ```
 
 > [!TASK]
@@ -41,7 +41,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Dans le menu `Mes blocs`{:class="block3myblocks"}, fais glisser un `définir apparaitre`{:class="block3myblocks"}.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > ```
 
 > [!TASK]
@@ -49,7 +49,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Sous `définir apparaitre`{:class="block3myblocks"}, ajoute un `aller à`{:class="block3motion"} et un `montrer`{:class="block3looks"}. L'exemple utilise `nombre aléatoire`{:class="block3operators"} pour x et y, de sorte que chaque rocher apparaît dans un endroit différent.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > show
 > ```
@@ -59,7 +59,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Tu peux également donner à chaque rocher une taille aléatoire.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > +set size to (pick random (20) to (100)) %
 > show
@@ -70,7 +70,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Dans `quand je commence comme un clone`{:class="block3control"}, fais glisser dans ton bloc `apparaitre`{:class="block3myblocks"}.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
 > ```
 
@@ -85,8 +85,8 @@ Les rochers doivent apparaître lorsque tu appuies sur les touches fléchées. P
 > ```blocks3
 > when green flag clicked
 > hide
-> +if <key (any v) pressed?> then
-> create clone of (myself v)
+> +if <key (n'importe laquelle v) pressed?> then
+> create clone of (moi-même v)
 > end
 > ```
 
@@ -98,8 +98,8 @@ Les rochers doivent apparaître lorsque tu appuies sur les touches fléchées. P
 > when green flag clicked
 > hide
 > +forever
-> if <key (any v) pressed?> then
-> create clone of (myself v)
+> if <key (n'importe laquelle v) pressed?> then
+> create clone of (moi-même v)
 > end
 > end
 > ```
@@ -116,8 +116,8 @@ Pour limiter le nombre de rochers clonés, ajoute un petit délai à la fin. C'e
 > when green flag clicked
 > hide
 > forever
-> if <key (any v) pressed?> then
-> create clone of (myself v)
+> if <key (n'importe laquelle v) pressed?> then
+> create clone of (moi-même v)
 > end
 > +wait (pick random (1) to (3)) seconds
 > end

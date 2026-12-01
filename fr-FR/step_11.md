@@ -39,16 +39,16 @@ Dans cette étape, tu vas ajouter un danger que ton canard devra éviter, sinon 
 > Retourne dans l’onglet **Code** et remplace le bloc `jouer le son`{:class="block3sound"} par ton nouveau son.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> +jouer le son (Rip v)
-> supprimer ce clone
-> fin
-> fin
+> if <touching (joueur v)?> then
+> +start sound (Rip v)
+> delete this clone
+> end
+> end
 > ```
 
 > [!TASK]
@@ -56,17 +56,17 @@ Dans cette étape, tu vas ajouter un danger que ton canard devra éviter, sinon 
 > Maintenant, fais en sorte que la partie se termine lorsque le danger attrape ton canard. Remplace le bloc `supprimer ce clone`{:class="block3control"} par un bloc `stop tout`{:class="block3control"}, et ajoute un `attendre`{:class="block3control"} court pour laisser le son se terminer.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> jouer le son (Rip v)
-> +attendre (0.2) secondes
+> if <touching (joueur v)?> then
+> start sound (Rip v)
+> +wait (0.2) seconds
 > +stop [tout v]
-> fin
-> fin
+> end
+> end
 > ```
 
 **Test :** déplace ton canard dans l’eau et vérifie que la partie se termine lorsqu’il touche un danger.
@@ -76,7 +76,7 @@ Dans cette étape, tu vas ajouter un danger que ton canard devra éviter, sinon 
 > Pour rendre le jeu plus difficile, fais partir chaque danger dans une direction aléatoire. Dans ton bloc `apparaitre`{:class="block3myblocks"}, ajoute un `s'orienter à`{:class="block3motion"} avec des angles `aléatoires`{:class="block3operators"}\`.
 >
 > ```blocks3
-> define appear
+> define apparaitre
 > +point in direction (pick random (-180) to (180))
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > set size to (pick random (20) to (100)) %
@@ -92,18 +92,18 @@ Dans cette étape, tu vas ajouter un danger que ton canard devra éviter, sinon 
 > `s'orienter à`{:class="block3motion"} ne fait que tourner le danger. Pour le faire dériver dans cette direction, ajoute un bloc `avancer`{:class="block3motion"} de `3` pas dans la boucle du clone.
 >
 > ```blocks3
-> quand je commence comme un clone
+> when I start as a clone
 > apparaitre::custom
-> répéter indéfiniment
+> forever
 > mouvement::custom
 > disparaitre::custom
-> si <touching (player v)?> alors
-> jouer le son (Rip v)
-> attendre (0.2) secondes
+> if <touching (joueur v)?> then
+> start sound (Rip v)
+> wait (0.2) seconds
 > stop [tout v]
-> fin
-> +avancer de (3) pas
-> fin
+> end
+> +move (3) steps
+> end
 > ```
 
 **Test :** les dangers doivent dériver dans toutes les directions, et la partie doit se terminer lorsque ton canard en touche un.
