@@ -39,3 +39,14 @@ Tu as maintenant un jeu qui fonctionne ! Voici quelques idées pour aller encor
 > Ajoute d’autres éléments en mouvement, comme des vagues ou d’autres dangers.
 
 > [!SAVE]
+
+***
+Ce projet a été traduit par des bénévoles:
+
+[name]
+
+[name]
+
+[name]
+
+Grâce aux bénévoles, nous pouvons donner aux gens du monde entier la chance d'apprendre dans leur propre langue. Vous pouvez nous aider à atteindre plus de personnes en vous portant volontaire pour la traduction - plus d'informations sur [rpf.io/translate](https://rpf.io/translate).
