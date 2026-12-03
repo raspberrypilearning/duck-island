@@ -15,7 +15,7 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Sous `définir disparaitre`{:class="block3myblocks"}, ajoute un bloc `si alors`{:class="block3control"} et fais glisser un bloc `et`{:class="block3operators"} dedans.
 >
 > ```blocks3
-> define disparaitre
+> define disappear
 > if <<> and <>> then
 > end
 > ```
@@ -25,8 +25,8 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Dans le côté gauche de `et`{:class="block3operators"}, mets `touche pressée`{:class="block3sensing"} sur **flèche droite**.
 >
 > ```blocks3
-> define disparaitre
-> if <<key (flèche droite v) pressed?> and <>> then
+> define disappear
+> if <<key (right arrow v) pressed?> and <>> then
 > end
 > ```
 
@@ -35,8 +35,8 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Dans le côté droit du bloc `et`{:class="block3operators"}, fais glisser un `moins que`{:class="block3operators"}.
 >
 > ```blocks3
-> define disparaitre
-> if <<key (flèche droite v) pressed?> and <() < ()>> then
+> define disappear
+> if <<key (right arrow v) pressed?> and <() < ()>> then
 > end
 > ```
 
@@ -45,8 +45,8 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Mets `position x`{:class="block3motion"} à gauche et `-240` à droite.
 >
 > ```blocks3
-> define disparaitre
-> if <<key (flèche droite v) pressed?> and <(abscisse x) < (-240)>> then
+> define disappear
+> if <<key (right arrow v) pressed?> and <(x position) < (-240)>> then
 > end
 > ```
 
@@ -55,8 +55,8 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Ajoute un `supprimer ce clone`{:class="block3control"} à l'intérieur du `si`{:class="block3control"}.
 >
 > ```blocks3
-> define disparaitre
-> if <<key (flèche droite v) pressed?> and <(x position) < (-240)>> then
+> define disappear
+> if <<key (right arrow v) pressed?> and <(x position) < (-240)>> then
 > +delete this clone
 > end
 > ```
@@ -66,12 +66,12 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Sous `mouvement`{:class="block3myblocks"} dans la boucle cloner, fais glisser ton bloc `disparaitre`{:class="block3myblocks"}.
 >
 > ```blocks3
-> when I start as a clone
+> quand je commence comme un clone
 > apparaitre::custom
-> forever
+> répéter indéfiniment
 > mouvement::custom
 > +disparaitre::custom
-> end
+> fin
 > ```
 
 **Test :** fais nager ton canard vers la droite. Quand les rochers atteignent la gauche de la scène, ils disparaissent.
@@ -81,17 +81,17 @@ Dans cette étape, tu supprimeras chaque rocher une fois qu'il aura quitté la s
 > Duplique le bloc `si`{:class="block3control"} pour les 3 autres bords, en changeant la valeur, le x/y et les nombres.
 >
 > ```blocks3
-> define disparaitre
-> if <<key (flèche droite v) pressed?> and <(abscisse x) < (-240)>> then
+> define disappear
+> if <<key (right arrow v) pressed?> and <(x position) < (-240)>> then
 > delete this clone
 > end
-> +if <<key (flèche gauche v) pressed?> and <(abscisse x) > (240)>> then
+> +if <<key (left arrow v) pressed?> and <(x position) > (240)>> then
 > delete this clone
 > end
-> +if <<key (flèche bas v) pressed?> and <(abscisse y) > (180)>> then
+> +if <<key (down arrow v) pressed?> and <(y position) > (180)>> then
 > delete this clone
 > end
-> +if <<key (flèche haut v) pressed?> and <(abscisse y) < (-180)>> then
+> +if <<key (up arrow v) pressed?> and <(y position) < (-180)>> then
 > delete this clone
 > end
 > ```
