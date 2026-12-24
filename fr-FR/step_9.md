@@ -13,8 +13,8 @@ Pour le moment, ton canard traverse les rochers sans être gêné. Dans cette é
 Tu as créé ce script `basculer sur le costume`{:class="block3looks"} pour la flèche droite à l'étape 2 :
 
 ```blocks3
-if <key (flèche droite v) pressed?> then
-switch costume to (droite v)
+if <key (right arrow v) pressed?> then
+switch costume to (right v)
 end
 ```
 
@@ -23,8 +23,8 @@ end
 > Sous le bloc `basculer sur le costume`{:class="block3looks"}, ajoute un bloc `si sinon`{:class="block3control"}. Fais glisser dans un `touchée ?`{:class="block3sensing"} et choisis **obstacle**.
 >
 > ```blocks3
-> if <key (flèche droite v) pressed?> then
-> switch costume to (droite v)
+> if <key (right arrow v) pressed?> then
+> switch costume to (right v)
 > +if <touching (obstacle v)?> then
 > else
 > end
@@ -36,10 +36,10 @@ end
 > Quand il touche un rocher, ajoute un bloc `mettre bloque droite`{:class="block3variables"} et définis-le à `oui`.
 >
 > ```blocks3
-> if <key (flèche droite v) pressed?> then
-> switch costume to (droite v)
+> if <key (right arrow v) pressed?> then
+> switch costume to (right v)
 > if <touching (obstacle v)?> then
-> +set [bloque droite v] to [oui]
+> +set [right blocked v] to [yes]
 > else
 > end
 > end
@@ -50,10 +50,10 @@ end
 > Ajoute un `attendre 0.5 secondes`{:class="block3control"} juste après.
 >
 > ```blocks3
-> if <key (flèche droite v) pressed?> then
-> switch costume to (droite v)
+> if <key (right arrow v) pressed?> then
+> switch costume to (right v)
 > if <touching (obstacle v)?> then
-> set [bloque droite v] to [oui]
+> set [right blocked v] to [yes]
 > +wait (0.5) seconds
 > else
 > end
@@ -65,13 +65,13 @@ end
 > Fais la même chose dans le bloc `sinon`{:class="block3control"}: ajoute un `mettre bloque droite`{:class="block3variables"} et mets-le à `non`.
 >
 > ```blocks3
-> if <key (flèche droite v) pressed?> then
-> switch costume to (droite v)
+> if <key (right arrow v) pressed?> then
+> switch costume to (right v)
 > if <touching (obstacle v)?> then
-> set [bloque droite v] to [yes]
+> set [right blocked v] to [yes]
 > wait (0.5) seconds
 > else
-> +set [bloque droite v] to [no]
+> +set [right blocked v] to [no]
 > end
 > end
 > ```
@@ -93,9 +93,9 @@ Maintenant, ajoute les variables de blocage au rocher, de sorte qu'il cesse de s
 > Rends-toi à ton sprite **rocher**. Dans le bloc `mouvement`{:class="block3myblocks"}, ajoute un bloc `et`{:class="block3operators"} et fais glisser le bloc `touche pressée`{:class="block3sensing"} dans la case de gauche.
 >
 > ```blocks3
-> define mouvement
-> +if <<key (flèche droite v) pressed?> and <>> then
-> change x by ((0) - (vitesse rocher))
+> define move
+> +if <<key (right arrow v) pressed?> and <>> then
+> change x by ((0) - (rock speed))
 > end
 > ```
 
@@ -104,9 +104,9 @@ Maintenant, ajoute les variables de blocage au rocher, de sorte qu'il cesse de s
 > Fais glisser un bloc `égal`{:class="block3operators"} dans le `et`{:class="block3operators"}.
 >
 > ```blocks3
-> define mouvement
-> if <<key (flèche droite v) pressed?> and <() = ()>> then
-> change x by ((0) - (vitesse rocher))
+> define move
+> if <<key (right arrow v) pressed?> and <() = ()>> then
+> change x by ((0) - (rock speed))
 > end
 > ```
 
@@ -115,9 +115,9 @@ Maintenant, ajoute les variables de blocage au rocher, de sorte qu'il cesse de s
 > Place `bloque droite`{:class="block3variables"} à gauche et `non` à droite pour que le rocher ne bouge que lorsque la flèche droite est pressée et que la droite n'est pas bloquée.
 >
 > ```blocks3
-> define mouvement
-> if <<key (flèche droite v) pressed?> and <(bloque droite) = [non]>> then
-> change x by ((0) - (vitesse rocher))
+> define move
+> if <<key (right arrow v) pressed?> and <(right blocked) = [no]>> then
+> change x by ((0) - (rock speed))
 > end
 > ```
 
@@ -126,18 +126,18 @@ Maintenant, ajoute les variables de blocage au rocher, de sorte qu'il cesse de s
 > Duplique et fais la même chose pour chacune de tes touches fléchées.
 >
 > ```blocks3
-> define mouvement
-> if <<key (flèche droite v) pressed?> and <(bloque droite) = [non]>> then
-> change x by ((0) - (vitesse rocher))
+> define move
+> if <<key (right arrow v) pressed?> and <(right blocked) = [no]>> then
+> change x by ((0) - (rock speed))
 > end
-> +if <<key (flèche gauche v) pressed?> and <(bloque gauche) = [non]>> then
-> change x by (vitesse rocher)
+> +if <<key (left arrow v) pressed?> and <(left blocked) = [no]>> then
+> change x by (rock speed)
 > end
-> +if <<key (down arrow v) pressed?> and <(bloque bas) = [non]>> then
-> change y by (vitesse rocher)
+> +if <<key (down arrow v) pressed?> and <(down blocked) = [no]>> then
+> change y by (rock speed)
 > end
-> +if <<key (flèche haut v) pressed?> and <(bloque haut) = [non]>> then
-> change y by ((0) - (vitesse rocher))
+> +if <<key (up arrow v) pressed?> and <(up blocked) = [no]>> then
+> change y by ((0) - (rock speed))
 > end
 > ```
 
