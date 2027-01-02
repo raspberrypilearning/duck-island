@@ -27,12 +27,12 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > ```blocks3
 > when green flag clicked
 > hide
-> create clone of (moi-même v)
+> create clone of (myself v)
 > ```
 
 > [!TASK]
 >
-> Chaque rocher doit apparaitre à un endroit aléatoire. Sélectionne **Créer un bloc** et nomme-le `apparaitre`{:class="block3myblocks"}.
+> Chaque rocher doit apparaître à un endroit aléatoire. Sélectionne **Créer un bloc** et nomme-le `apparaitre`{:class="block3myblocks"}.
 >
 > ![Création d'un bloc.](images/make-block.png){:width="250"}
 
@@ -41,7 +41,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Dans le menu `Mes blocs`{:class="block3myblocks"}, fais glisser un `définir apparaitre`{:class="block3myblocks"}.
 >
 > ```blocks3
-> define apparaitre
+> define appear
 > ```
 
 > [!TASK]
@@ -49,7 +49,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Sous `définir apparaitre`{:class="block3myblocks"}, ajoute un `aller à`{:class="block3motion"} et un `montrer`{:class="block3looks"}. L'exemple utilise `nombre aléatoire`{:class="block3operators"} pour x et y, de sorte que chaque rocher apparaît dans un endroit différent.
 >
 > ```blocks3
-> define apparaitre
+> define appear
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > show
 > ```
@@ -59,7 +59,7 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Tu peux également donner à chaque rocher une taille aléatoire.
 >
 > ```blocks3
-> define apparaitre
+> define appear
 > go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))
 > +set size to (pick random (20) to (100)) %
 > show
@@ -70,13 +70,13 @@ Dans cette étape, tu ajouteras des rochers comme obstacles que ton canard devra
 > Dans `quand je commence comme un clone`{:class="block3control"}, fais glisser dans ton bloc `apparaitre`{:class="block3myblocks"}.
 >
 > ```blocks3
-> when I start as a clone
+> quand je commence comme un clone
 > apparaitre::custom
 > ```
 
 \*\*Test : clique sur le drapeau vert plusieurs fois. Un rocher apparaît à une taille et à un endroit différents à chaque fois.
 
-Les rochers doivent apparaitre lorsque tu appuies sur les touches fléchées. Pour cela, déclenche le clone avec une touche pressée au lieu du drapeau vert.
+Les rochers doivent apparaître lorsque tu appuies sur les touches fléchées. Pour cela, déclenche le clone avec une touche pressée au lieu du drapeau vert.
 
 > [!TASK]
 >
@@ -85,8 +85,8 @@ Les rochers doivent apparaitre lorsque tu appuies sur les touches fléchées. Po
 > ```blocks3
 > when green flag clicked
 > hide
-> +if <key (n'importe laquelle v) pressed?> then
-> create clone of (moi-même v)
+> +if <key (any v) pressed?> then
+> create clone of (myself v)
 > end
 > ```
 
@@ -98,13 +98,13 @@ Les rochers doivent apparaitre lorsque tu appuies sur les touches fléchées. Po
 > when green flag clicked
 > hide
 > +forever
-> if <key (n'importe laquelle v) pressed?> then
-> create clone of (moi-même v)
+> if <key (any v) pressed?> then
+> create clone of (myself v)
 > end
 > end
 > ```
 
-**Test :** appuie sur les touches fléchées et regarde plein de rochers apparaitre à des endroits et dans des tailles aléatoires.
+**Test :** appuie sur les touches fléchées et regarde plein de rochers apparaître à des endroits et dans des tailles aléatoires.
 
 Pour limiter le nombre de rochers clonés, ajoute un petit délai à la fin. C'est la fréquence à laquelle les rochers apparaîtront.
 
@@ -116,15 +116,15 @@ Pour limiter le nombre de rochers clonés, ajoute un petit délai à la fin. C'e
 > when green flag clicked
 > hide
 > forever
-> if <key (n'importe laquelle v) pressed?> then
-> create clone of (moi-même v)
+> if <key (any v) pressed?> then
+> create clone of (myself v)
 > end
 > +wait (pick random (1) to (3)) seconds
 > end
 > ```
 
-**Test :** appuie sur les touches fléchées. Les rochers devraient apparaitre à des endroits et de tailles aléatoires, avec un intervalle de 1 à 3 secondes entre chaque apparition.
+**Test :** appuie sur les touches fléchées. Les rochers devraient apparaître à des endroits et de tailles aléatoires, avec un intervalle de 1 à 3 secondes entre chaque apparition.
 
 > [!TIP]
 >
-> Expérimente avec le temps d'attente pour faire apparaitre plus ou moins de rochers.
+> Expérimente avec le temps d'attente pour faire apparaître plus ou moins de rochers.
